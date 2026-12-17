@@ -1,5 +1,33 @@
-Project.zip is split into parts (GitHub limit). Download all parts from the Releases page, then in PowerShell run:
+# B2L3 Post-Test Simulation
 
-    cmd /c copy /b Project.zip.part01+Project.zip.part02 Project.zip
+ออกแบบผัง (layout), คำนวณจำนวนพนักงาน และจำลองด้วย AnyLogic สำหรับห้อง Post-test **B2L3** ของ ADTH (Tray เท่านั้น)
+Senior Project "Operations Design and Simulation for Semiconductor Post-Test Facility", IE จุฬาลงกรณ์มหาวิทยาลัย, 2026
 
-SHA256 of the original: D4A0E506219A0F84158F1FCC36DA75836C63414BA04DDE91C3CC5D9B19E49312
+## สรุปสั้น
+
+| | |
+|---|---|
+| งานเข้า | 145.1 lot/วัน (tester 410 เครื่อง: DOT400 205 + NI_GP4 205) |
+| พนักงาน | **20 คนต่อกะ** (FVI 10, MH-OUT 4, Pack+Label+Strap 3, OQA 2, Scrapper 1), **52 คน**รวม shared relief |
+| Layout ที่แนะนำ | **A4**: single line จากประตูเข้าด้านล่างไปประตูออกด้านบน มีที่วางรอ OQA 5 คัน, คะแนน 0.724 (อันดับ 1 ในทุกชุดน้ำหนัก) |
+| ที่ 20 คนต่อกะ | งานเสร็จ 99.9%, เวลารอ 10–33 นาที, อยู่ในห้องประมาณ 4.9 ชม. |
+| รองรับการขยาย | 1.5 เท่าเมื่อ MC มารับทุก 2 ชม., 1.9 เท่าเมื่อมารับทุก 1 ชม. (จัดคนเต็มทุกที่นั่ง 40 ที่) |
+
+**อ่านรายละเอียดทั้งหมดที่ [HANDOVER.md](HANDOVER.md)** เนื้อหาครอบคลุม:
+- ผลจำลองและวิธีการ
+- ไฟล์ไหนคือฉบับล่าสุด และวิธีรันโมเดล
+- ข้อจำกัด
+- จุดที่ไฟล์ขัดกัน และงานที่ค้าง
+
+## ดาวน์โหลดไฟล์โปรเจกต์
+
+ไฟล์ทั้งหมด (รายงาน, สไลด์, Excel, โมเดล AnyLogic, CAD, วิดีโอ) อยู่ใน `Project.zip` ขนาด 2.26 GB
+- GitHub รับไฟล์ได้ไม่เกิน 2 GB ต่อไฟล์ จึงแบ่งเป็น 2 ส่วนไว้ใน [Releases v1](../../releases/tag/v1)
+- ดาวน์โหลดทั้ง 2 ส่วนไว้ในโฟลเดอร์เดียวกัน แล้วรวมไฟล์ใน PowerShell:
+
+```
+cmd /c copy /b Project.zip.part01+Project.zip.part02 Project.zip
+```
+
+- เช็คว่ารวมถูกต้องด้วย `Get-FileHash Project.zip` ค่าที่ถูกคือ SHA256 `D4A0E506219A0F84158F1FCC36DA75836C63414BA04DDE91C3CC5D9B19E49312`
+- zip นี้เป็น snapshot วันที่ 17 ธ.ค. 2026 ยังไม่มี `HANDOVER.md` และโฟลเดอร์ `scripts\` (สคริปต์ Python ที่ใช้สร้างโมเดล)
