@@ -1,5 +1,8 @@
 # B2L3 Post-Test Simulation
 
+> ⚠ **`git clone` จะไม่ได้ไฟล์โปรเจกต์**
+> repo นี้มีแค่ `README.md` กับ `HANDOVER.md` ส่วนไฟล์โปรเจกต์ทั้งหมด (`Project.zip`) อยู่ใน **[Releases v1](https://github.com/ninjalnwza/B2L3-Post-Test-Simulation/releases/tag/v1)** ให้โหลดจากตรงนั้น (ดูวิธีที่ [ดาวน์โหลดไฟล์โปรเจกต์](#ดาวน์โหลดไฟล์โปรเจกต์))
+
 ออกแบบผัง (layout), คำนวณจำนวนพนักงาน และจำลองด้วย AnyLogic สำหรับห้อง Post-test **B2L3** ของ ADTH (Tray เท่านั้น)
 Senior Project "Operations Design and Simulation for Semiconductor Post-Test Facility", IE จุฬาลงกรณ์มหาวิทยาลัย, 2026
 
@@ -22,12 +25,28 @@ Senior Project "Operations Design and Simulation for Semiconductor Post-Test Fac
 ## ดาวน์โหลดไฟล์โปรเจกต์
 
 ไฟล์ทั้งหมด (รายงาน, สไลด์, Excel, โมเดล AnyLogic, CAD, วิดีโอ) อยู่ใน `Project.zip` ขนาด 2.26 GB
-- GitHub รับไฟล์ได้ไม่เกิน 2 GB ต่อไฟล์ จึงแบ่งเป็น 2 ส่วนไว้ใน [Releases v1](../../releases/tag/v1)
-- ดาวน์โหลดทั้ง 2 ส่วนไว้ในโฟลเดอร์เดียวกัน แล้วรวมไฟล์ใน PowerShell:
+- GitHub รับไฟล์ได้ไม่เกิน 2 GB ต่อไฟล์ จึงแบ่งเป็น 2 ส่วนไว้ใน [Releases v1](https://github.com/ninjalnwza/B2L3-Post-Test-Simulation/releases/tag/v1)
+
+**1. โหลดทั้ง 2 ส่วนไว้ในโฟลเดอร์เดียวกัน** (เลือกวิธีใดวิธีหนึ่ง)
+
+- ทางเว็บ: เปิดหน้า Releases v1 แล้วกดโหลด `Project.zip.part01` และ `Project.zip.part02`
+- ใช้ GitHub CLI:
+  ```
+  gh release download v1 -R ninjalnwza/B2L3-Post-Test-Simulation
+  ```
+- ใช้ PowerShell (ไม่ต้องติดตั้งอะไรเพิ่ม):
+  ```
+  $b="https://github.com/ninjalnwza/B2L3-Post-Test-Simulation/releases/download/v1"
+  "Project.zip.part01","Project.zip.part02" | % { Invoke-WebRequest "$b/$_" -OutFile $_ }
+  ```
+
+**2. รวมไฟล์** (PowerShell หรือ Command Prompt, รันในโฟลเดอร์ที่มีทั้ง 2 ส่วน):
 
 ```
 cmd /c copy /b Project.zip.part01+Project.zip.part02 Project.zip
 ```
+
+**3. แตกไฟล์ `Project.zip`** แบบปกติ (ห้ามแตกไฟล์ part01 หรือ part02 แยกกัน เพราะเป็นไฟล์ที่ถูกตัดครึ่ง แตกเดี่ยว ๆ ไม่ได้)
 
 - เช็คว่ารวมถูกต้องด้วย `Get-FileHash Project.zip` ค่าที่ถูกคือ SHA256 `D4A0E506219A0F84158F1FCC36DA75836C63414BA04DDE91C3CC5D9B19E49312`
 - zip นี้เป็น snapshot วันที่ 17 ธ.ค. 2026 ยังไม่มี `HANDOVER.md` และโฟลเดอร์ `scripts\` (สคริปต์ Python ที่ใช้สร้างโมเดล)

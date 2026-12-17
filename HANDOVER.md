@@ -394,7 +394,7 @@ Base: `Desktop\Project` (ขนาดประมาณ 2.6 GB)
   - สคริปต์ที่มีอยู่ใน Project: `layout_options\**\src\` (layout ช่วง พ.ย.), `rel_chart\*.py`, `AnyLogic_3D_Models\source\`
 - ข้อมูลต้นทางบางส่วนอยู่ใน `Downloads\` (เช่น `8-10fromscrapper.xlsx` และผังอาคาร `260730_ADTH_B2L3_REV7_Approved...dwg`)
 - ระบบสร้างวิดีโออยู่ที่ `C:\Users\CSripray\chip-video` (path ฝังตายตัว ย้ายเครื่องแล้วใช้ไม่ได้) แต่ไฟล์วิดีโอที่ render แล้วอยู่ใน `Video_5min\`
-- สำรองบน GitHub: private repo `ninjalnwza/B2L3-Post-Test-Simulation` (เดิมชื่อ `Project-zip`)
+- สำรองบน GitHub: repo `ninjalnwza/B2L3-Post-Test-Simulation` (เดิมชื่อ `Project-zip`; เปิดเป็น public เมื่อ 17 ธ.ค. 2026)
   - มีเอกสารนี้อยู่ใน repo
   - zip ของโฟลเดอร์ Project แบ่งเป็น 2 ส่วน อยู่ใน Releases `v1`: snapshot วันที่ 17 ธ.ค. 2026 เวลา 09:55 ก่อนมีเอกสารนี้และโฟลเดอร์ `scripts\`
   - ไม่ซิงก์อัตโนมัติ
